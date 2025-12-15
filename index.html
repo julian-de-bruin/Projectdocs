@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mijn Lessen - Sidebar</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+      min-height: 100vh;
+      color: #e2e8f0;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 2rem 0;
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      box-shadow: 10px 0 40px rgba(0, 0, 0, 0.3);
+      z-index: 100;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(59, 130, 246, 0.5);
+      border-radius: 10px;
+    }
+
+    .sidebar-header {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      margin-bottom: 1rem;
+    }
+
+    .sidebar-header h2 {
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sidebar-nav {
+      padding: 1rem 0;
+    }
+
+    .nav-section {
+      margin-bottom: 2rem;
+    }
+
+    .nav-section-title {
+      padding: 0.5rem 1.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      padding: 0.9rem 1.5rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      font-weight: 500;
+    }
+
+    .sidebar-link:hover {
+      background: rgba(96, 165, 250, 0.1);
+      color: #60a5fa;
+      border-left-color: #60a5fa;
+      padding-left: 2rem;
+    }
+
+    .sidebar-link.active {
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), transparent);
+      color: #ffffff;
+      border-left-color: #3b82f6;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+    }
+
+    .main-content {
+      margin-left: 280px;
+      flex: 1;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInSlow {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-content {
+      animation: fadeInSlow 0.8s ease-out;
+    }
+
+    .fade-in-content h1,
+    .fade-in-content h2 {
+      animation: fadeInSlow 1s ease-out;
+    }
+
+    .fade-in-content p {
+      animation: fadeInSlow 1.2s ease-out;
+    }
+
+    .fade-in-content .editor-section {
+      animation: fadeInSlow 1.4s ease-out;
+    }
+
+    .fade-in-content .photos-container {
+      animation: fadeInSlow 1.6s ease-out;
+    }
+
+    .card h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #f1f5f9;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.5), transparent);
+      margin: 2rem 0;
+    }
+
+    .editor-section {
+      background: rgba(15, 23, 42, 0.5);
+      padding: 2rem;
+      border-radius: 15px;
+      margin-top: 2rem;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .editor-section label {
+      display: block;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      resize: vertical;
+      min-height: 150px;
+      transition: all 0.3s ease;
+      background: rgba(30, 41, 59, 0.8);
+      color: #e2e8f0;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .file-upload-btn {
+      margin-top: 1.5rem;
+      padding: 1rem 2rem;
+      border: 2px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px;
+      width: 100%;
+      cursor: pointer;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    .file-upload-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5);
+      background: linear-gradient(135deg, #059669, #047857);
+    }
+
+    .file-upload-btn:active {
+      transform: translateY(0);
+    }
+
+    .selected-files {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 10px;
+      color: #10b981;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .selected-files.show {
+      display: block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 1.5rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5);
+    }
+
+    .photos-container {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .photo-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.5);
+      border: 2px solid rgba(148, 163, 184, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .photo-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+    }
+
+    .photo-item.dragging {
+      opacity: 0.5;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-controls {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      display: flex;
+      gap: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-item:hover .photo-controls {
+      opacity: 1;
+    }
+
+    .photo-btn {
+      background: rgba(15, 23, 42, 0.9);
+      border: none;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      font-size: 1.2rem;
+    }
+
+    .photo-btn:hover {
+      background: rgba(239, 68, 68, 0.9);
+      transform: scale(1.1);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInLightbox 0.3s ease;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    @keyframes fadeInLightbox {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 90vh;
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      background: rgba(239, 68, 68, 0.9);
+      border: none;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      line-height: 1;
+      z-index: 10;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(239, 68, 68, 1);
+      transform: rotate(90deg) scale(1.1);
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.8);
+      border: none;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      line-height: 1;
+      font-weight: 300;
+      z-index: 10;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .lightbox-nav.prev {
+      left: 2rem;
+    }
+
+    .lightbox-nav.next {
+      right: 2rem;
+    }
+
+    .lightbox-counter {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #e2e8f0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      z-index: 10;
+    }
+
+    .lightbox-zoom-hint {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #94a3b8;
+      font-size: 0.9rem;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 0.5rem 1rem;
+      border-radius: 15px;
+      z-index: 10;
+    }
+
+    .auto-save-indicator {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: rgba(16, 185, 129, 0.9);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 200;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    .auto-save-indicator.show {
+      opacity: 1;
+    }
+
+    .auto-save-indicator.saving {
+      background: rgba(59, 130, 246, 0.9);
+    }
+
+    .homepage-welcome {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .homepage-welcome h1 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .homepage-welcome p {
+      font-size: 1.2rem;
+      color: #94a3b8;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    form label {
+      font-weight: 600;
+      color: #60a5fa;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      background: rgba(30, 41, 59, 0.8);
+      color: #e2e8f0;
+    }
+
+    form input:focus,
+    form textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+
+    form button {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+    form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Mijn Lessen</h2>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">Navigatie</div>
+        <a class="sidebar-link active" data-page="home">📚 Home</a>
+        <a class="sidebar-link" data-page="contact">✉️ Contact</a>
+      </div>
+      
+      <div class="nav-section">
+        <div class="nav-section-title">Lesweken</div>
+        <a class="sidebar-link" data-week="1">Week 1 Inleiding</a>
+        <a class="sidebar-link" data-week="2">Week 2 Low-fi prototypes</a>
+        <a class="sidebar-link" data-week="3">Week 3 Midi-prototypes</a>
+        <a class="sidebar-link" data-week="4">Week 4 Midi-prototypes 2</a>
+        <a class="sidebar-link" data-week="5">Week 5 Introductie studio visual code</a>
+        <a class="sidebar-link" data-week="6">Week 6 Midi-prototypes 3</a>
+        <a class="sidebar-link" data-week="7">Week 7 Visual studio code: CSS styling & layout</a>
+        <a class="sidebar-link" data-week="8">Week 8 Tabellen</a>
+        <a class="sidebar-link" data-week="9">Week 9 Filteren en zoekformulieren </a>
+        <a class="sidebar-link" data-week="10">Week 10 Visual studio code: Java script basics - interactiviteit.</a>
+        <a class="sidebar-link" data-week="11">Week 11 Animatie in figma & code</a>
+        <a class="sidebar-link" data-week="12">Week 12 Finaliseren project & presentatie</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <div class="container">
+      <div class="card" id="content">
+        <div class="homepage-welcome">
+          <h1>Lost in Trainslation</h1>
+          <p>Deze site wordt gebruikt voor de progressie op wekelijkse basis te noteren.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auto-save-indicator" id="autoSaveIndicator">💾 Automatisch opgeslagen</div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <button class="lightbox-nav prev" id="lightboxPrev">‹</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Vergrote foto">
+    </div>
+    <button class="lightbox-nav next" id="lightboxNext">›</button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+
+<script>
+  const sidebarLinks = document.querySelectorAll('.sidebar-link');
+  const content = document.getElementById('content');
+
+  const weekTeksten = {
+    1: 'Introductie en inleiding bij de opdracht',
+    2: 'Low-fi prototypes',
+    3: 'Midi-prototypes - Typografie, kleur & stijlen',
+    4: 'Midi-prototypes - Secties, frames, grids & rijen',
+    5: 'Introductie studio visual code: HTML & CSS - Structuur van webpaginas, markup & basis opmaak',
+    6: 'Midi-prototypes - interactie & knoppen',
+    7: 'Visual studio code: CSS styling & layout - Toepassen van typografie, kleur en grids in code',
+    8: 'Herbruikbare componenten - Tabellen',
+    9: 'Herbruikbare componenten - Filteren & zoekformulieren',
+    10: 'Visual studio code: Java script basics - interactiviteit. Knoppen en een eenvoudige interacties programmeren',
+    11: 'Herbruikbare componenten - Animatie in figma & code',
+    12: 'Finaliseren project & presentatie'
+  };
+
+  let draggedElement = null;
+  let currentWeek = null;
+  let currentLightboxIndex = 0;
+  let allPhotos = [];
+  let autoSaveTimeout = null;
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const autoSaveIndicator = document.getElementById('autoSaveIndicator');
+
+  // Auto-save functie
+  function showAutoSaveIndicator(saving = false) {
+    autoSaveIndicator.classList.remove('saving');
+    autoSaveIndicator.classList.remove('show');
+    
+    if (saving) {
+      autoSaveIndicator.textContent = '💾 Opslaan...';
+      autoSaveIndicator.classList.add('saving');
+    } else {
+      autoSaveIndicator.textContent = '✅ Automatisch opgeslagen';
+    }
+    
+    autoSaveIndicator.classList.add('show');
+    
+    setTimeout(() => {
+      autoSaveIndicator.classList.remove('show');
+    }, 2000);
+  }
+
+  function autoSaveWeek(week) {
+    const tekst = document.getElementById('extraTekst')?.value;
+    if (tekst === undefined) return;
+    
+    showAutoSaveIndicator(true);
+    
+    const opgeslagen = JSON.parse(localStorage.getItem(`week-${week}`)) || { tekst: '', fotos: [] };
+    opgeslagen.tekst = tekst;
+    localStorage.setItem(`week-${week}`, JSON.stringify(opgeslagen));
+    
+    setTimeout(() => {
+      showAutoSaveIndicator(false);
+    }, 500);
+  }
+
+  function scheduleAutoSave(week) {
+    if (autoSaveTimeout) {
+      clearTimeout(autoSaveTimeout);
+    }
+    
+    autoSaveTimeout = setTimeout(() => {
+      autoSaveWeek(week);
+    }, 1000);
+  }
+
+  function openLightbox(index) {
+    currentLightboxIndex = index;
+    const opgeslagen = JSON.parse(localStorage.getItem(`week-${currentWeek}`)) || { tekst: '', fotos: [] };
+    allPhotos = opgeslagen.fotos;
+    
+    if (allPhotos.length > 0) {
+      updateLightboxImage();
+      lightbox.classList.add('active');
+    }
+  }
+
+  function updateLightboxImage() {
+    lightboxImg.src = allPhotos[currentLightboxIndex];
+    lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${allPhotos.length}`;
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+  }
+
+  function nextPhoto() {
+    currentLightboxIndex = (currentLightboxIndex + 1) % allPhotos.length;
+    updateLightboxImage();
+  }
+
+  function prevPhoto() {
+    currentLightboxIndex = (currentLightboxIndex - 1 + allPhotos.length) % allPhotos.length;
+    updateLightboxImage();
+  }
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightboxNext.addEventListener('click', nextPhoto);
+  lightboxPrev.addEventListener('click', prevPhoto);
+
+  lightbox.addEventListener('click', function(e) {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (!lightbox.classList.contains('active')) return;
+    
+    if (e.key === 'Escape') {
+      closeLightbox();
+    } else if (e.key === 'ArrowRight') {
+      nextPhoto();
+    } else if (e.key === 'ArrowLeft') {
+      prevPhoto();
+    }
+  });
+
+  // Backup functionaliteit
+  function toonWeek(week) {
+    currentWeek = week;
+    const opgeslagen = JSON.parse(localStorage.getItem(`week-${week}`)) || {
+      tekst: '',
+      fotos: []
+    };
+
+    content.classList.remove('fade-in-content');
+    void content.offsetWidth; // Force reflow
+    content.classList.add('fade-in-content');
+
+    content.innerHTML = `
+      <h2>Week ${week}</h2>
+      <p>${weekTeksten[week]}</p>
+      <div class="divider"></div>
+      <div class="editor-section">
+        <label for="extraTekst">Jouw notities <span style="color: #64748b; font-weight: 400; font-size: 0.9rem;">(wordt automatisch opgeslagen)</span></label>
+        <textarea id="extraTekst" placeholder="Schrijf hier je eigen notities voor deze week...">${opgeslagen.tekst}</textarea>
+        
+        <label style="margin-top: 1.5rem; margin-bottom: 0;">Upload foto's (je kunt meerdere selecteren)</label>
+          <input type="file" id="fotoInput" accept="image/*" multiple>
+          <label for="fotoInput" class="file-upload-btn">📷 Foto's Uploaden</label>
+        <div class="selected-files" id="selectedFiles"></div>
+        
+        <button class="btn-primary" id="opslaanBtn">💾 Foto's Opslaan</button>
+      </div>
+      <div class="photos-container" id="photosContainer"></div>
+    `;
+
+    toonFotos(opgeslagen.fotos);
+    
+    // Auto-save voor textarea
+    const textarea = document.getElementById('extraTekst');
+    textarea.addEventListener('input', function() {
+      scheduleAutoSave(week);
+    });
+    
+    const fotoInput = document.getElementById('fotoInput');
+    const selectedFiles = document.getElementById('selectedFiles');
+    
+    fotoInput.addEventListener('change', function() {
+      if (this.files.length > 0) {
+        const fileText = this.files.length === 1 ? '1 bestand geselecteerd' : `${this.files.length} bestanden geselecteerd`;
+        selectedFiles.textContent = fileText;
+        selectedFiles.classList.add('show');
+      } else {
+        selectedFiles.classList.remove('show');
+      }
+    });
+    
+    document.getElementById('opslaanBtn').addEventListener('click', function() {
+      opslaanWeek(week);
+    });
+  }
+
+  function toonFotos(fotos) {
+    const container = document.getElementById('photosContainer');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    fotos.forEach((foto, index) => {
+      const photoDiv = document.createElement('div');
+      photoDiv.className = 'photo-item';
+      photoDiv.draggable = true;
+      photoDiv.dataset.index = index;
+      
+      const img = document.createElement('img');
+      img.src = foto;
+      img.alt = 'Foto ' + (index + 1);
+      img.addEventListener('click', function(e) {
+        if (!e.target.closest('.photo-btn')) {
+          openLightbox(index);
+        }
+      });
+      
+      const controls = document.createElement('div');
+      controls.className = 'photo-controls';
+      
+      const deleteBtn = document.createElement('button');
+      deleteBtn.className = 'photo-btn';
+      deleteBtn.textContent = '🗑️';
+      deleteBtn.title = 'Verwijder foto';
+      deleteBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        verwijderFoto(index);
+      });
+      
+      controls.appendChild(deleteBtn);
+      photoDiv.appendChild(img);
+      photoDiv.appendChild(controls);
+      
+      photoDiv.addEventListener('dragstart', handleDragStart);
+      photoDiv.addEventListener('dragover', handleDragOver);
+      photoDiv.addEventListener('drop', handleDrop);
+      photoDiv.addEventListener('dragend', handleDragEnd);
+      
+      container.appendChild(photoDiv);
+    });
+  }
+
+  function handleDragStart(e) {
+    draggedElement = this;
+    this.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+  }
+
+  function handleDragOver(e) {
+    if (e.preventDefault) {
+      e.preventDefault();
+    }
+    e.dataTransfer.dropEffect = 'move';
+    return false;
+  }
+
+  function handleDrop(e) {
+    if (e.stopPropagation) {
+      e.stopPropagation();
+    }
+    
+    if (draggedElement !== this) {
+      const opgeslagen = JSON.parse(localStorage.getItem(`week-${currentWeek}`)) || { tekst: '', fotos: [] };
+      const fotos = opgeslagen.fotos;
+      
+      const draggedIndex = parseInt(draggedElement.dataset.index);
+      const targetIndex = parseInt(this.dataset.index);
+      
+      const draggedFoto = fotos[draggedIndex];
+      fotos.splice(draggedIndex, 1);
+      fotos.splice(targetIndex, 0, draggedFoto);
+      
+      opgeslagen.fotos = fotos;
+      localStorage.setItem(`week-${currentWeek}`, JSON.stringify(opgeslagen));
+      
+      toonFotos(fotos);
+    }
+    
+    return false;
+  }
+
+  function handleDragEnd(e) {
+    this.classList.remove('dragging');
+  }
+
+  function verwijderFoto(index) {
+    if (!confirm('Weet je zeker dat je deze foto wilt verwijderen?')) return;
+    
+    const opgeslagen = JSON.parse(localStorage.getItem(`week-${currentWeek}`)) || { tekst: '', fotos: [] };
+    opgeslagen.fotos.splice(index, 1);
+    localStorage.setItem(`week-${currentWeek}`, JSON.stringify(opgeslagen));
+    toonFotos(opgeslagen.fotos);
+  }
+
+  function opslaanWeek(week) {
+    const tekst = document.getElementById('extraTekst').value;
+    const input = document.getElementById('fotoInput');
+    const opgeslagen = JSON.parse(localStorage.getItem(`week-${week}`)) || { tekst: '', fotos: [] };
+    
+    if (input.files.length > 0) {
+      let fotosGelezen = 0;
+      const nieuweFotos = [];
+      
+      showAutoSaveIndicator(true);
+      
+      Array.from(input.files).forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          nieuweFotos.push(e.target.result);
+          fotosGelezen++;
+          
+          if (fotosGelezen === input.files.length) {
+            opgeslagen.fotos = opgeslagen.fotos.concat(nieuweFotos);
+            opgeslagen.tekst = tekst;
+            localStorage.setItem(`week-${week}`, JSON.stringify(opgeslagen));
+            toonWeek(week);
+            showAutoSaveIndicator(false);
+            alert('Foto\'s succesvol toegevoegd!');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    } else {
+      alert('Selecteer eerst foto\'s om te uploaden.');
+    }
+  }
+
+  sidebarLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      sidebarLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+
+      const page = link.dataset.page;
+      const week = link.dataset.week;
+
+      if (page === 'home') {
+        content.classList.remove('fade-in-content');
+        void content.offsetWidth; // Force reflow
+        content.classList.add('fade-in-content');
+        
+        content.innerHTML = `
+          <div class="homepage-welcome">
+            <h1>Welkom</h1>
+            <p>Deze site wordt gebruikt voor de progressie op wekelijkse basis te noteren.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (page === 'contact') {
+        content.classList.remove('fade-in-content');
+        void content.offsetWidth; // Force reflow
+        content.classList.add('fade-in-content');
+        
+        content.innerHTML = `
+          <h2>Contact</h2>
+          <p>Heb je vragen of opmerkingen? Stuur een bericht!</p>
+          <form id="contactForm">
+            <div>
+              <label for="name">Naam</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div>
+              <label for="email">E-mailadres</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+              <label for="message">Bericht</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit">Verstuur bericht</button>
+          </form>
+        `;
+        
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          alert('Bedankt voor je bericht! We nemen zo snel mogelijk contact met je op.');
+          this.reset();
+        });
+        return;
+      }
+
+      if (week) {
+        toonWeek(week);
+      }
+    });
+  });
+</script>
+</body>
+</html>
